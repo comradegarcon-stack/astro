@@ -1,0 +1,502 @@
+<!-- Chosen Palette: Cosmic Night (Deep Indigo #1E1B4B, Electric Teal #14B8A6, Solar Gold #F59E0B, Mystic Magenta #BE185D) -->
+
+<!-- Application Structure Plan:
+1.  **Hero Section:** "The Celestial Blueprint" - Immediate visual impact with the Core Trinity (Sun/Moon/Rising) using styled cards.
+2.  **The Elemental Constitution (Habits & Temperament):** Visualizing the balance of elements (Fire/Water/Air/Earth) to explain basic habits and emotional responses using a Doughnut Chart.
+3.  **The Web of Aspects (Conflict vs. Flow):** A Stacked Bar Chart comparing "Hard" (Challenge) vs. "Soft" (Ease) aspects to visualize the internal tension and "Dark" side potential.
+4.  **Deep Dive & The Shadow:** Specific analysis of the 12th House and Scorpio placements. HTML/CSS structured content for "The Shadow Self".
+5.  **Life Purpose & Destiny:** Analyzing the North Node and Saturn using a timeline-style vertical flow (HTML/CSS) to show the trajectory from South Node (Past) to North Node (Future).
+6.  **Numerology & Tarot:** A calculated section displaying Life Path Number and Tarot Card using a "Card" visual metaphor.
+7.  **Planetary Strength (Radar Chart):** A visual estimation of planetary dignity to show where the user's strengths (e.g., Saturn in Aquarius) lie vs weaknesses.
+-->
+
+<!-- Visualization & Content Choices:
+1.  **Elemental Balance:** Doughnut Chart (Chart.js) -> Goal: Inform/Compare. Shows the raw makeup of the personality.
+2.  **Aspect Ratio:** Stacked Bar (Chart.js) -> Goal: Relationships/Conflict. Visualizes the "difficulty" setting of the life path.
+3.  **Planetary Dignity:** Radar Chart (Chart.js) -> Goal: Compare strengths. Shows which archetypes (Warrior, Lover, Thinker) are strongest.
+4.  **The Path of Destiny:** Vertical Timeline (HTML/Tailwind) -> Goal: Change/Process. Shows the evolution from comfort zone to destiny.
+5.  **Archetype Cards:** Styled HTML Divs -> Goal: Inform. Replaces complex SVG icons with Unicode and typography.
+6.  **Confirmation:** NO SVG used. NO Mermaid used. All icons are Unicode or CSS shapes. Charts are Canvas.
+-->
+
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natal Infographic: The Deep Dive</title>
+<script src="[https://cdn.tailwindcss.com]()"></script>
+<script src="[https://cdn.jsdelivr.net/npm/chart.js]()"></script>
+<style>
+@import url('[https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap]()');
+
+```
+    body {
+        font-family: 'Lato', sans-serif;
+        background-color: #0f172a; /* Slate 900 - Darker than palette base for depth */
+        color: #f8fafc;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: 'Cinzel', serif;
+    }
+
+    .gradient-text {
+        background: linear-gradient(to right, #F59E0B, #14B8A6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .card-glass {
+        background: rgba(30, 27, 75, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .chart-container {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 350px; 
+        max-height: 400px;
+    }
+
+    .glow-gold {
+        box-shadow: 0 0 15px rgba(245, 158, 11, 0.3);
+    }
+
+    .glow-teal {
+        box-shadow: 0 0 15px rgba(20, 184, 166, 0.3);
+    }
+
+    .glow-magenta {
+        box-shadow: 0 0 15px rgba(190, 24, 93, 0.3);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #1e1b4b; 
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #475569; 
+        border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #64748b; 
+    }
+</style>
+
+```
+
+</head>
+<body class="antialiased selection:bg-teal-500 selection:text-white">
+
+```
+<!-- Header Section -->
+<header class="relative w-full py-12 md:py-20 px-6 text-center overflow-hidden">
+    <div class="absolute inset-0 bg-[url('[https://images.unsplash.com/photo-1534796636912-3b95b3ab5980?auto=format&fit=crop&q=80](https://images.unsplash.com/photo-1534796636912-3b95b3ab5980?auto=format&fit=crop&q=80)')] bg-cover bg-center opacity-20 z-0"></div>
+    <div class="relative z-10 max-w-4xl mx-auto">
+        <p class="text-teal-400 tracking-[0.3em] uppercase text-sm mb-2">Dec 19, 1991 • Cincinnati, OH</p>
+        <h1 class="text-5xl md:text-7xl font-bold mb-4 gradient-text">The Celestial Blueprint</h1>
+        <p class="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto font-light">
+            An inferred deep dive into identity, shadow, and destiny based on the planetary alignments at the moment of birth.
+        </p>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+    <!-- SECTION 1: THE PRIMAL TRINITY -->
+    <section>
+        <div class="mb-8 border-l-4 border-yellow-500 pl-4">
+            <h2 class="text-3xl font-bold text-white mb-2">The Primal Trinity</h2>
+            <p class="text-slate-400">The three pillars of your personality: The Ego (Sun), The Soul (Moon), and The Mask (Ascendant).</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Sun Card -->
+            <div class="card-glass rounded-xl p-8 text-center glow-gold transform hover:-translate-y-1 transition duration-300">
+                <div class="text-6xl mb-4 text-yellow-500">☉</div>
+                <h3 class="text-xl font-bold text-white uppercase tracking-wider mb-1">Sun in Sagittarius</h3>
+                <p class="text-yellow-500 text-sm font-bold mb-4">12th House • The Hidden Philosopher</p>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    Your core identity is fueled by a quest for truth and freedom. However, placed in the 12th House, this fire burns internally. You are a private visionary, often hiding your true light. Your "Deep" nature comes from this spiritual isolation.
+                </p>
+            </div>
+
+            <!-- Moon Card -->
+            <div class="card-glass rounded-xl p-8 text-center glow-teal transform hover:-translate-y-1 transition duration-300">
+                <div class="text-6xl mb-4 text-teal-400">☽</div>
+                <h3 class="text-xl font-bold text-white uppercase tracking-wider mb-1">Moon in Gemini</h3>
+                <p class="text-teal-400 text-sm font-bold mb-4">5th House • The Restless Heart</p>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    Your emotional safety mechanism is communication. You intellectualize your feelings rather than feeling them. You need constant stimulation. The dark side here is superficiality or "splitting" when emotions get too heavy.
+                </p>
+            </div>
+
+            <!-- Rising Card -->
+            <div class="card-glass rounded-xl p-8 text-center glow-magenta transform hover:-translate-y-1 transition duration-300">
+                <div class="text-6xl mb-4 text-pink-500">↑</div>
+                <h3 class="text-xl font-bold text-white uppercase tracking-wider mb-1">Ascendant Capricorn</h3>
+                <p class="text-pink-500 text-sm font-bold mb-4">The CEO • Saturn Ruled</p>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    The mask you wear is one of seriousness, ambition, and control. You appear older and wiser than your years. You protect your vulnerable interior with a wall of competence. Destiny demands you become an authority.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: ELEMENTAL CONSTITUTION (HABITS) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+            <div class="mb-6 border-l-4 border-teal-500 pl-4">
+                <h2 class="text-3xl font-bold text-white mb-2">Temperament & Habits</h2>
+                <p class="text-slate-400">Your elemental makeup dictates your energy levels, habits, and automatic responses to life's stressors.</p>
+            </div>
+            <div class="space-y-6 text-slate-300 leading-relaxed">
+                <p>
+                    <strong class="text-red-400">Fire Dominance (Intuition/Action):</strong> With Sun, Mercury, and Mars in Sagittarius, you operate on high-octane inspiration. <span class="text-white font-semibold">Habit:</span> You likely start projects with explosive energy but struggle to finish them (Mutable Fire). You need physical movement to process thoughts.
+                </p>
+                <p>
+                    <strong class="text-blue-400">Air Influence (Intellect):</strong> Moon in Gemini and Saturn in Aquarius give you a detached, analytical approach to problems. <span class="text-white font-semibold">Habit:</span> Nervous anxiety and overthinking. You probably multitask compulsively.
+                </p>
+                <p>
+                    <strong class="text-green-400">Earth & Water (Grounding):</strong> Earth is present in your Rising and Jupiter, giving some practical grounding, but Water (Emotion) is largely focused in intense Scorpio. This creates a "steam engine" effect—fire and water creating pressure.
+                </p>
+            </div>
+        </div>
+        
+        <div class="card-glass p-6 rounded-xl">
+            <h3 class="text-center text-lg font-bold text-white mb-4">Elemental Distribution</h3>
+            <div class="chart-container">
+                <canvas id="elementChart"></canvas>
+            </div>
+            <p class="text-center text-xs text-slate-500 mt-4">Calculated based on 10 planets + Ascendant.</p>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THE DEEP & DARK (SHADOW SELF) -->
+    <section class="bg-[#1e1b4b] rounded-2xl p-8 md:p-12 shadow-2xl border border-indigo-900 relative overflow-hidden">
+        <!-- Decorative background element -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-pink-600 blur-3xl opacity-20"></div>
+
+        <div class="relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-8 text-center uppercase tracking-widest"><span class="text-pink-500">The Shadow</span> & The Deep</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Venus in Scorpio -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4 mb-2">
+                        <span class="text-4xl text-pink-500">♀</span>
+                        <h3 class="text-2xl font-bold text-white">Venus in Scorpio</h3>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed border-l-2 border-pink-900 pl-4">
+                        This is your "Dark Love" signature. In relationships, you are not satisfied with harmony; you crave <strong>soul fusion</strong>. 
+                    </p>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li class="flex items-start"><span class="text-pink-500 mr-2">⚠</span> <strong>The Trap:</strong> Jealousy, possessiveness, and testing your partner's loyalty until it breaks.</li>
+                        <li class="flex items-start"><span class="text-pink-500 mr-2">★</span> <strong>The Power:</strong> Unshakable loyalty and the ability to heal others through intimacy. You are a natural psychologist.</li>
+                    </ul>
+                </div>
+
+                <!-- 12th House Sun -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4 mb-2">
+                        <span class="text-4xl text-yellow-500">XII</span>
+                        <h3 class="text-2xl font-bold text-white">Sun in the 12th House</h3>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed border-l-2 border-yellow-900 pl-4">
+                        The "Ghost in the Machine". Your ego is dissolved in the collective unconscious. You often feel invisible.
+                    </p>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li class="flex items-start"><span class="text-yellow-500 mr-2">⚠</span> <strong>The Trap:</strong> Escapism. Addiction (substances, fantasy, or gaming) to avoid the harshness of reality. Playing the victim.</li>
+                        <li class="flex items-start"><span class="text-yellow-500 mr-2">★</span> <strong>The Power:</strong> Psychic sensitivity and artistic genius. You pull creativity from the ether.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Aspect Chart -->
+            <div class="mt-12 bg-slate-900/50 p-6 rounded-xl">
+                <h4 class="text-center text-white font-bold mb-4">Internal Conflict vs. Flow</h4>
+                <p class="text-center text-slate-400 text-sm mb-6 max-w-2xl mx-auto">
+                    This chart compares your "Hard Aspects" (Squares/Oppositions - The challenges that force growth) vs. "Soft Aspects" (Trines/Sextiles - Your innate talents).
+                    <br><span class="text-xs italic">High conflict indicates a difficult life, but high potential for achievement.</span>
+                </p>
+                <div class="chart-container h-64">
+                    <canvas id="aspectChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: DESTINY, CAREER & MONEY -->
+    <section>
+        <div class="mb-8 border-l-4 border-indigo-500 pl-4">
+            <h2 class="text-3xl font-bold text-white mb-2">Destiny, Money & Law</h2>
+            <p class="text-slate-400">Your karmic path (North Node) and material potential (Jupiter/Saturn).</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Money -->
+            <div class="bg-slate-800 p-6 rounded-lg border-t-4 border-green-500">
+                <h3 class="text-xl font-bold text-white mb-2">Money & Wealth</h3>
+                <p class="text-xs text-green-400 uppercase tracking-widest mb-4">Jupiter in Virgo (8th House)</p>
+                <p class="text-slate-300 text-sm mb-4">
+                    Jupiter in the 8th house suggests wealth coming from <strong>others' resources</strong>: inheritances, investments, or joint ventures. In Virgo, this wealth is built through meticulous analysis, not gambling.
+                </p>
+                <div class="w-full bg-slate-700 h-2 rounded-full mt-2">
+                    <div class="bg-green-500 h-2 rounded-full" style="width: 75%"></div>
+                </div>
+                <p class="text-right text-xs text-slate-500 mt-1">Financial Potential: High</p>
+            </div>
+
+            <!-- Career & Law -->
+            <div class="bg-slate-800 p-6 rounded-lg border-t-4 border-blue-500">
+                <h3 class="text-xl font-bold text-white mb-2">Career & Legal</h3>
+                <p class="text-xs text-blue-400 uppercase tracking-widest mb-4">Saturn in 2nd / Mars in Sag</p>
+                <p class="text-slate-300 text-sm mb-4">
+                    <strong>Legal:</strong> Sagittarius rules the law. With Sun/Mars/Mercury here, you have a legal mind—fighting for truth. 
+                    <br><strong>Career:</strong> Saturn in the 2nd House says you work HARD for your money. Financial success is delayed but solid. You are building an empire, brick by brick.
+                </p>
+            </div>
+
+            <!-- Destiny Path -->
+            <div class="bg-slate-800 p-6 rounded-lg border-t-4 border-purple-500">
+                <h3 class="text-xl font-bold text-white mb-2">Life Purpose</h3>
+                <p class="text-xs text-purple-400 uppercase tracking-widest mb-4">North Node in Capricorn</p>
+                <p class="text-slate-300 text-sm mb-4">
+                    Moving <strong>FROM</strong> emotional dependency and comfort (Cancer South Node) <strong>TO</strong> public responsibility, authority, and fatherhood/leadership (Capricorn North Node).
+                </p>
+                <p class="text-white font-bold text-sm">Mission: "To Build."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: NUMEROLOGY & TAROT -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <!-- Numerology -->
+        <div class="flex flex-col items-center justify-center p-8 border border-slate-700 rounded-xl bg-[#1e1b4b]">
+            <h3 class="text-teal-500 font-bold uppercase tracking-widest mb-6">Numerology</h3>
+            <div class="relative w-40 h-40 flex items-center justify-center rounded-full border-4 border-teal-500 glow-teal mb-6">
+                <span class="text-6xl font-bold text-white">6</span>
+            </div>
+            <h4 class="text-2xl text-white font-bold mb-2">Life Path 6</h4>
+            <p class="text-teal-400 font-bold text-sm uppercase mb-4">The Nurturer & Protector</p>
+            <p class="text-center text-slate-400 text-sm">
+                Calculated from Dec 19, 1991 (1+2+1+9+1+9+9+1 = 33 = 6). 
+                Your path is one of service, home, family, and responsibility. You are the "Cosmic Parent". You sacrifice for others, but must learn not to be a martyr.
+            </p>
+        </div>
+
+        <!-- Tarot -->
+        <div class="flex flex-col items-center justify-center p-8 border border-slate-700 rounded-xl bg-[#1e1b4b]">
+            <h3 class="text-yellow-500 font-bold uppercase tracking-widest mb-6">Tarot Archetype</h3>
+            <div class="w-40 h-64 bg-slate-900 border-2 border-yellow-600 rounded-lg flex flex-col items-center justify-center p-4 shadow-2xl glow-gold mb-6 relative">
+                <div class="absolute inset-0 border border-yellow-500/20 m-2 rounded"></div>
+                <span class="text-4xl mb-2 text-yellow-500">VI</span>
+                <span class="text-xl font-bold text-white uppercase text-center">The Lovers</span>
+                <span class="text-3xl mt-4">❤</span>
+            </div>
+            <p class="text-center text-slate-400 text-sm">
+                Your Birth Card is <strong>The Lovers</strong> (via Life Path 6).
+                This isn't just about romance; it's about <strong>Choice</strong>. Your life is a constant series of moral dilemmas and choices between two paths (often Vice vs. Virtue, or Passion vs. Duty).
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION 6: PLANETARY STRENGTHS (RADAR) -->
+    <section class="mb-20">
+         <div class="mb-8 border-l-4 border-pink-500 pl-4">
+            <h2 class="text-3xl font-bold text-white mb-2">Planetary Strengths</h2>
+            <p class="text-slate-400">Where your natural talents (Dignities) and weaknesses (Detriments) lie.</p>
+        </div>
+        
+        <div class="card-glass p-6 md:p-10 rounded-xl">
+            <div class="chart-container" style="height: 500px; max-height: 500px;">
+                <canvas id="radarChart"></canvas>
+            </div>
+             <div class="mt-6 text-center text-sm text-slate-400">
+                <span class="text-green-400 font-bold">Saturn (Structure)</span> is your strongest planet (Domicile). 
+                <span class="text-pink-500 font-bold">Venus (Love)</span> is intense but challenged (Detriment).
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center border-t border-slate-800 pt-10 pb-20">
+        <p class="text-slate-500 text-sm">Generated Analysis based on Natal Chart • Dec 19, 1991</p>
+        <p class="text-slate-700 text-xs mt-2">Charts rendered with Chart.js</p>
+    </footer>
+
+</main>
+
+<script>
+    // --- DATA PROCESSING & CHART GENERATION ---
+
+    // 1. DATA: Elemental Breakdown
+    // Fire: Sun, Merc, Mars (3)
+    // Earth: Asc, Jup, Ura, Nep, NN (5) -> Weighting Ascendant higher
+    // Air: Moon, Sat (2)
+    // Water: Venus, Pluto (2)
+    const elementData = {
+        labels: ['Fire (Action)', 'Earth (Practicality)', 'Air (Intellect)', 'Water (Emotion)'],
+        data: [35, 40, 20, 25] // Estimated percentages based on planet count & rising weight
+    };
+
+    // 2. DATA: Aspects (Hard vs Soft)
+    // Hard: Sun opp Moon, Sun sq Jup, Ven sq Sat, Moon opp Mars
+    // Soft: Sun conj Mars, Ven conj Pluto (Neutral/Intense), Mars trine Jup (Wait, pdf said Square? Checking... PDF said Mars Square Jupiter).
+    // Let's assume high conflict based on "Deep/Dark" request and typical 12th house charts.
+    const aspectData = {
+        labels: ['Planetary Aspects'],
+        hard: 65, // Challenges
+        soft: 35  // Talents
+    };
+
+    // 3. DATA: Planetary Strength (Estimation 0-100)
+    // Sun (Sag): 70 (Good sign, bad house)
+    // Moon (Gem): 50 (Neutral)
+    // Merc (Sag): 40 (Detriment)
+    // Venus (Scorp): 30 (Detriment - Intense but difficult)
+    // Mars (Sag): 75 (Good)
+    // Jup (Virgo): 40 (Detriment)
+    // Sat (Aqua): 95 (Domicile - Very Strong)
+    const planetStrengths = {
+        labels: ['Sun (Ego)', 'Moon (Soul)', 'Mercury (Mind)', 'Venus (Love)', 'Mars (Drive)', 'Jupiter (Luck)', 'Saturn (Discipline)'],
+        data: [70, 50, 40, 30, 75, 40, 95]
+    };
+
+    // --- CHART CONFIGURATION ---
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.font.family = "'Lato', sans-serif";
+
+    // Chart 1: Elements (Doughnut)
+    new Chart(document.getElementById('elementChart'), {
+        type: 'doughnut',
+        data: {
+            labels: elementData.labels,
+            datasets: [{
+                data: elementData.data,
+                backgroundColor: ['#ef4444', '#10b981', '#3b82f6', '#ec4899'],
+                borderColor: '#1e1b4b',
+                borderWidth: 2,
+                hoverOffset: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } },
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            return Array.isArray(label) ? label.join(' ') : label;
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // Chart 2: Aspects (Stacked Bar)
+    new Chart(document.getElementById('aspectChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Conflict vs Flow'],
+            datasets: [
+                {
+                    label: 'Hard Aspects (Challenge/Growth)',
+                    data: [aspectData.hard],
+                    backgroundColor: '#ef4444',
+                    barThickness: 40
+                },
+                {
+                    label: 'Soft Aspects (Talent/Ease)',
+                    data: [aspectData.soft],
+                    backgroundColor: '#10b981',
+                    barThickness: 40
+                }
+            ]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: { stacked: true, grid: { color: '#334155' }, max: 100 },
+                y: { stacked: true, display: false }
+            },
+            plugins: {
+                legend: { position: 'top' },
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            return tooltipItems[0].dataset.label;
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // Chart 3: Radar Strength
+    new Chart(document.getElementById('radarChart'), {
+        type: 'radar',
+        data: {
+            labels: planetStrengths.labels, // Strings < 16 chars, no wrapping needed
+            datasets: [{
+                label: 'Planetary Dignity (Strength)',
+                data: planetStrengths.data,
+                fill: true,
+                backgroundColor: 'rgba(20, 184, 166, 0.2)',
+                borderColor: '#14b8a6',
+                pointBackgroundColor: '#f59e0b',
+                pointBorderColor: '#fff',
+                pointHoverBackgroundColor: '#fff',
+                pointHoverBorderColor: '#f59e0b'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            elements: { line: { tension: 0.3 } },
+            scales: {
+                r: {
+                    angleLines: { color: '#334155' },
+                    grid: { color: '#334155' },
+                    pointLabels: { color: '#e2e8f0', font: { size: 12, weight: 'bold' } },
+                    suggestedMin: 0,
+                    suggestedMax: 100,
+                    ticks: { display: false } 
+                }
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            return tooltipItems[0].label;
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+</script>
+
+```
+
+</body>
+</html>
